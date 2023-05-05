@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-md-center mb-4">
+    <h1>Magical Creature Guide</h1>
+</div>
+<div class="row justify-content-md-center">
+    <div class="col col-lg-8">
+        <h2>Creatures</h2>
+        <div class="card bg-light mb-3">
+            <div class="card-body">
+              <h3 class="card-title">Add New Creature</h3>
+              <form method="creature" action="/addcreature">
+                <div class="form-group mb-1">
+                  <input type="text" class="form-control" name="creature_name" placeholder="creature.creature_name"/>
+                  <input type="text" class="form-control" name="creature_type" placeholder="creature.creature_type"/>
+                  <input type="text" class="form-control" name="creature_description" placeholder="creature.creature_description"/>
+                </div>
+                <button type="submit" class="form-control btn btn-primary" name="addcreature">Submit</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <h3>Identified Creatures</h3>
+        {% if creatures %}
+            <div class="card bg-light">
+              <div class="card-body">
+                <ul>
+                  {% for creature in Creatures %}
+                    <li><a href="/viewcreature/{{creature.creature_name}}"><h4 class="card-title">{{ creature.creature_name }}</h4></a></li>
+                    <li><a href=/viewcreature/{{creature.creature_type}}><h6 class="card-subtitle mb-2 text-muted">{{ creature.creature_type }}</h6></a><li>
+                    <li><a href=/viewcreature/{{creature.creature_description}}><p class="card-text">{{ creature.creature_description }}</p></a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+        {% else %}
+          <p class="card-text">
+            Sorry, no identified creatures found!
+          </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

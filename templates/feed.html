@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-md-center">
+  <div class="col col-lg-8">
+    <div class="card bg-light mb-3">
+      <div class="card-body">
+        <h3 class="card-title">New Post</h3>
+        <form method="post" action="/post">
+          <div class="form-group">
+            <textarea class="form-control" name="post" rows="3" placeholder="What's on your mind?"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" name="post-submit">Submit</button>
+        </form>
+      </div>
+    </div>
+    <h3 class="feed">My Feed</h3>
+    {% for post in posts %}
+    <div class="card bg-light">
+      <div class="card-body">
+        <h4 class="card-title">{{ post.user }}</h4>
+        <h6 class="card-subtitle mb-2 text-muted">{{ post.time|convert_time }}</h6>
+        <p class="card-text">{{ post.text }}</p>
+        <button type="sumbit" class="btn btn-primary" name="post-submit">Like</button>
+        <form method="post" action="/delete">
+          <button type="submit" class="btn btn-primary" name="delete">Delete</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="col col-lg-3">
+    <div class="card bg-light mb-3">
+      <div class="card-body">
+        <h3 class="card-title">Add Friend</h3>
+        <form method="post" action="/addfriend">
+          <div class="form-group mb-1">
+            <input type="text" class="form-control" name="name" placeholder="username" />
+          </div>
+          <button type="submit" class="form-control btn btn-primary" name="addfriend">Submit</button>
+        </form>
+      </div>
+    </div>
+    <div class="card bg-light">
+      <div class="card-body">
+        <h3 class="card-title">My Friends</h3>
+        {% if friends %}
+          <ul>
+            {% for friend in friends %}
+              <li><a href="/friend/{{ friend.username }}">{{ friend.username }}</a></li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="card-text">
+            Sorry, no friends!
+          </p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="scoreboard">
+      <h3>Guides</h3>
+      <ul class = 'list'>
+        <li><a href="/viewcreature/{{view_creatures}}">Magical Creature Guide</a></li>
+        <li><a href="/viewspell/{{view_spells}}">Spell Guide</a></li>
+      </ul>
+    </div>
+    <div class="scoreboard">
+      <h3>Quidditch Scores</h3>
+      <div id="current_date"></p>
+        <script>
+        date = new Date();
+        year = date.getFullYear();
+        month = date.getMonth() + 1;
+        day = date.getDate();
+        document.getElementById("current_date").innerHTML = month + "/" + day + "/" + year;
+        </script>
+        <h4>Slytherin - 30</h4>
+        <h4>Gryffindor - 40</h4>
+    </div>
+  </div>
+
+  </div>
+{% endblock %}

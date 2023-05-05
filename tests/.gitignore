@@ -1,0 +1,30 @@
+import unittest
+from selenium import webdriver
+
+class TestGuidePage(unittest.TestCase):
+    def setUp(self):
+        self.driver = webdriver.Chrome()  # Replace with the appropriate web driver for your browser
+        self.driver.get("file:///path/to/guide.html")  # Replace with the correct file path for your local environment
+
+    def tearDown(self):
+        self.driver.quit()
+
+    def test_page_title(self):
+        expected_title = "History of Wizards - A Guide for Muggles"
+        actual_title = self.driver.title
+        self.assertEqual(actual_title, expected_title, "Page title does not match")
+
+    def test_notable_wizards(self):
+        expected_wizards = ["Merlin", "Albus Dumbledore", "Gellert Grindelwald", "Nicolas Flamel"]
+        wizard_list = self.driver.find_element_by_tag_name("ul")
+        actual_wizards = [wizard.text for wizard in wizard_list.find_elements_by_tag_name("li")]
+        self.assertEqual(actual_wizards, expected_wizards, "Notable wizards list does not match")
+
+    def test_schools_of_magic(self):
+        expected_schools = ["Hogwarts School of Witchcraft and Wizardry", "Ilvermorny School of Witchcraft and Wizardry", "Durmstrang Institute", "Beauxbatons Academy of Magic"]
+        school_list = self.driver.find_element_by_tag_name("ul")
+        actual_schools = [school.text for school in school_list.find_elements_by_tag_name("li")]
+        self.assertEqual(actual_schools, expected_schools, "Schools of magic list does not match")
+
+if __name__ == "__main__":
+    unittest.main()

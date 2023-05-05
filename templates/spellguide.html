@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-md-center mb-4">
+    <h1>Spell Guide</h1>
+</div>
+<div class="row justify-content-md-center">
+    <div class="col col-lg-8">
+        <h2>Spells</h2>
+        <div class="card bg-light mb-3">
+            <div class="card-body">
+              <h3 class="card-title">Add New Spell</h3>
+              <form method="spell" action="/addspell">
+                <div class="form-group mb-1">
+                  <input type="text" class="form-control" name="spell_name" placeholder="spell.spell_name"/>
+                  <input type="text" class="form-control" name="spell_type" placeholder="spell.spell_type"/>
+                  <input type="text" class="form-control" name="spell_description" placeholder="spell.spell_description"/>
+                </div>
+                <button type="submit" class="form-control btn btn-primary" name="addspell">Submit</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <h3>Identified Spells</h3>
+        {% if spells %}
+            <div class="card bg-light">
+              <div class="card-body">
+                <ul>
+                  {% for spell in Spells %}
+                    <li><a href="/viewspell/{{spell.spell_name}}"><h4 class="card-title">{{ spell.spell_name }}</h4></a></li>
+                    <li><a href=/viewspell/{{spell.spell_type}}><h6 class="card-subtitle mb-2 text-muted">{{ spell.spell_type }}</h6></a><li>
+                    <li><a href=/viewspell/{{spell.spell_description}}><p class="card-text">{{ spell.spell_description }}</p></a></li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+        {% else %}
+          <p class="card-text">
+            Sorry, no learned spell found!
+          </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

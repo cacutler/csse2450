@@ -1,0 +1,30 @@
+{
+    "posts": {
+        "1": {
+            "text": "Need to figure out profile viewing",
+            "time": 1679435337.107423,
+            "user": "alex"
+        },
+        "2": {
+            "text": "Test",
+            "time": 1682026151.157423,
+            "user": "alex"
+        }
+    },
+    "users": {
+        "1": {
+            "friends": [
+                "alex1"
+            ],
+            "password": "alex",
+            "username": "alex"
+        },
+        "2": {
+            "friends": [
+                "alex"
+            ],
+            "password": "alex1",
+            "username": "alex1"
+        }
+    }
+}
