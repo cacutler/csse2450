@@ -1,3 +1,13 @@
+# CS/SE 2450
+Covers current software engineering theory and practice through completion of a challenging team project.
+# Learning Outcomes
+At the successful conclusion of this course, students will be able to:
+- Explain software engineering knowledge and skills and of the professional standards necessary to begin practice as a software engineer.
+- Apply and compare appropriate theories, models, and techniques that provide a basis for problem identification and analysis, software design, development, implementation, verification, and documentation.
+- Construct reliable software artifacts, both individually and as part of a team.
+- Evaluate trade-offs in software engineering practices and determine appropriate balances in project decision making.
+- Employ new models, techniques, and technologies as they emerge and appreciate the necessity of such continuing professional development.
+
 # YouFace README
 
 YouFace is a mock social media platform. Originally designed as an assignment
