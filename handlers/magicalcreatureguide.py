@@ -11,9 +11,4 @@ def view_creatures():
     if not user:
         flask.flash('You must be logged in to do that.', 'danger')
         return flask.redirect(flask.url_for('login.loginscreen'))
-<<<<<<< handlers/magicalcreatureguide.py
     return flask.render_template("magicalcreatureguide.html", title=copy.title, subtile=copy.subtitle, user=user, username=username, creatures=creatures.get_creature(db))
-    
-=======
-    return flask.render_template("magicalcreatureguide.html", title=copy.title, subtile=copy.subtitle, user=user, username=username, creatures=creatures.get_creature(db))
->>>>>>> handlers/magicalcreatureguide.py

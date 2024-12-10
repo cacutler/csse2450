@@ -7,7 +7,6 @@
 # while loops, variation
 def while2(q, r):
     pass
-
 ##In this exercise, your function will receive a list
 ##of numbers, and an integer. It will add the values
 ##in the list to a total as long as the total is less

@@ -1,4 +1,4 @@
-def find_char(word, char):
+def find_char(word: str, char: str) -> list:
     #Implemented the find_char function
     indexes = []
     for i in range(len(word)):

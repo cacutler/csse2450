@@ -1,4 +1,4 @@
-def cat_dog(string):
+def cat_dog(string: str) -> bool:
     dog = 0
     cat = 0
     for i in string.split():
@@ -8,5 +8,4 @@ def cat_dog(string):
             cat += 1
     if cat == dog:
         return True
-    else:
-        return False
+    return False

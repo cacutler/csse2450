@@ -1,40 +1,32 @@
-def without_end(string):
-    new_string = string[:-1][1:]
-    if len(new_string) >= 2:
-        return new_string
-    else:
-        return "too short"
-
-def partstring2(string, a, c):
-    new_string = string[a:len(string):c]
-    return new_string
-
-def in1to10(n, outside_mode):
-    if outside_mode == True:
+def without_end(string: str) -> str:
+    if len(string[:-1][1:]) >= 2:
+        return string[:-1][1:]
+    return "too short"
+def partstring2(string: str, a: int, c: int) -> str:
+    return string[a:len(string):c]
+def in1to10(n: int, outside_mode: bool) -> bool:
+    if outside_mode:
         if n > 10:
             return True
         elif n < 1:
             return True
         else:
             return True
-    if outside_mode == False:
+    if not outside_mode:
         if n > 10:
-            return 
+            return False
         elif n < 1:
-            return 
+            return False
         else:
             return True
-
-def missing_char(string, index):
-    return string[:index] + string[index+1:]
-
-def first_two(string):
-     if len(string) <=2:
+def missing_char(string: str, index: int) -> str:
+    return string[:index] + string[index + 1:]
+def first_two(string: str) -> str:
+    if len(string) <= 2:
         return string
-     else:
-         return string[:2]
-
-def cat_dog(string):
+    else:
+        return string[:2]
+def cat_dog(string: str) -> bool:
     dog = 0
     cat = 0
     for i in string.split():
@@ -44,5 +36,4 @@ def cat_dog(string):
             cat += 1
     if cat == dog:
         return True
-    else:
-        return False
+    return False
